@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Tracker</title>
+</head>
+
+<style>
+    .a {
+        text-align: center;
+        background-color: rgb(203, 201, 243);
+    }
+    .b {
+        text-align: center;
+        margin-top: 100px;
+        border: 2px solid;
+        width: 300px;
+        height:120px;
+        border-radius: 5%;
+        margin-left: 600px;
+        background-color: rgb(202, 199, 237);
+    }
+    input {
+        margin-top: 30px;
+    }
+    body{   
+        background-image: url(sky.webp); 
+        background-repeat: no-repeat;
+        background-size: 100%;
+    }
+    .c
+    {
+        color: rgb(7, 0, 7);
+        margin-left: 600px;
+        margin-top: 10px;
+    }
+</style>
+
+<body>
+    <header class="a"><h1>Weather Tracker</h1></header>
+
+    <div class="b">
+        <input type="text" placeholder="search" id="city"><br><br>
+        <!-- FIXED onclick -->
+        <button onclick="getWeather()"><b>search</b></button>
+    </div>
+
+    <div class="c">
+     <b>  
+    <u>RESULT:</u><p id="err"></p>
+    <p id="result">temp</p>
+    <p id="temp_max">temp_max</p>
+    <p id="cloud">temp_min</p>
+    <p id="sun">sunrise</p>
+    <p id="sunrise">sunset</p></b> 
+    </div>
+    
+    <script>
+        function getWeather() {
+            const city = document.getElementById("city").value;
+            const apiKey = "d9566451a38b7c39e1902f651c388d4c"; //api key
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`; //weather api
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Full Weather Data:", data);
+                    if (data.cod === "404") {
+                        document.getElementById("err").innerHTML = "City not found!";
+                        return;
+                    }
+                    document.getElementById("result").innerHTML =
+                        `Temperature in ${city}: ${data.main.temp}°C`;
+                    document.getElementById("temp_max").innerHTML=`Max_Temp in ${city}: ${data.main.temp_max}°C`; 
+
+                    let sunriseTime = new Date(data.sys.sunrise * 1000).toLocaleTimeString();
+
+                    document.getElementById("sun").innerHTML=`Sunrise in ${city}: ${sunriseTime}`;
+
+                    let sunsetTime = new Date(data.sys.sunset * 1000).toLocaleTimeString();
+                    document.getElementById("sunrise").innerHTML=`Sunset in ${city}:${sunsetTime}`;
+
+                    document.getElementById("cloud").innerHTML=`Min_Temp in ${city}:${data.main.temp_min}°C`;
+                })
+
+                .catch(error => {
+                    document.getElementById("result").innerHTML = "Error fetching weather.";
+                });
+        }
+
+
+    </script>
+</body>
+</html>
